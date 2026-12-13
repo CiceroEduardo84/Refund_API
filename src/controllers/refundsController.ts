@@ -53,7 +53,7 @@ class RefundsController {
 
     const skip = (page - 1) * perPage;
 
-    const refounds = await prisma.refounds.findMany({
+    const refunds = await prisma.refounds.findMany({
       skip,
       take: perPage,
       where: {
@@ -80,7 +80,7 @@ class RefundsController {
     const totalPages = Math.ceil(totalRecords / perPage);
 
     response.status(200).json({
-      refounds,
+      refunds,
       pagination: {
         page,
         perPage,
